@@ -1,0 +1,1807 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>初级爱好者如何制定自己的训练计划</title>
+  <style>
+    :root {
+      --bg-1: #f7f8ff;
+      --bg-2: #eef2ff;
+      --bg-3: #eef8ff;
+      --panel: rgba(255, 255, 255, 0.24);
+      --panel-strong: rgba(255, 255, 255, 0.3);
+      --panel-soft: rgba(255, 255, 255, 0.18);
+      --line: rgba(255, 255, 255, 0.5);
+      --line-soft: rgba(110, 136, 168, 0.14);
+      --ink: #112033;
+      --muted: #617286;
+      --muted-strong: #495b6f;
+      --accent: #36a8ff;
+      --accent-2: #ff9f54;
+      --accent-3: #6a7cff;
+      --good: #17a56f;
+      --shadow: 0 24px 56px rgba(109, 132, 168, 0.14);
+      --glow: inset 0 1px 0 rgba(255, 255, 255, 0.82);
+      --glass-fill: linear-gradient(180deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.14));
+      --glass-fill-strong: linear-gradient(180deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.16));
+      --glass-stroke: rgba(255, 255, 255, 0.56);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      min-height: 100%;
+    }
+
+    body {
+      position: relative;
+      font-family: "Avenir Next", "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 14%, rgba(106, 124, 255, 0.18), transparent 22rem),
+        radial-gradient(circle at 84% 10%, rgba(54, 168, 255, 0.18), transparent 24rem),
+        radial-gradient(circle at 78% 78%, rgba(76, 214, 169, 0.14), transparent 22rem),
+        linear-gradient(135deg, var(--bg-1), var(--bg-2) 52%, var(--bg-3));
+      overflow-x: hidden;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      z-index: 0;
+      pointer-events: none;
+      border-radius: 999px;
+      filter: blur(22px);
+    }
+
+    body::before {
+      left: -8rem;
+      top: 6rem;
+      width: 24rem;
+      height: 24rem;
+      background: radial-gradient(circle, rgba(136, 163, 255, 0.32), rgba(136, 163, 255, 0.12) 42%, transparent 72%);
+    }
+
+    body::after {
+      right: -7rem;
+      top: 12rem;
+      width: 26rem;
+      height: 26rem;
+      background: radial-gradient(circle, rgba(94, 210, 255, 0.28), rgba(94, 210, 255, 0.08) 44%, transparent 74%);
+    }
+
+    #particles {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.9;
+    }
+
+    .shell {
+      position: relative;
+      z-index: 1;
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 28px 18px 34px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.45fr 0.95fr;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .panel {
+      position: relative;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      background: var(--glass-fill);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(24px) saturate(155%);
+      -webkit-backdrop-filter: blur(24px) saturate(155%);
+      box-shadow: var(--glow), var(--shadow);
+      overflow: hidden;
+    }
+
+    .panel::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.36), rgba(255, 255, 255, 0.08)),
+        radial-gradient(circle at top left, rgba(255, 255, 255, 0.42), transparent 32%);
+      pointer-events: none;
+    }
+
+    .hero-main {
+      padding: 28px 32px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-main::after {
+      content: "";
+      position: absolute;
+      right: -5rem;
+      top: -4rem;
+      width: 18rem;
+      height: 18rem;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.76), rgba(54, 168, 255, 0.12) 35%, transparent 68%);
+      filter: blur(12px);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      color: var(--accent);
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 16px 0 12px;
+      font-family: "Iowan Old Style", Georgia, serif;
+      font-size: clamp(2.3rem, 4vw, 4.3rem);
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: #091522;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+    }
+
+    .hero-copy,
+    .helper,
+    .body-copy,
+    .micro,
+    .chip,
+    .step-copy {
+      color: var(--muted-strong);
+      line-height: 1.75;
+    }
+
+    .hero-copy {
+      margin: 0;
+      max-width: 70ch;
+      font-size: 15px;
+    }
+
+    .hero-side {
+      padding: 22px;
+      display: grid;
+      gap: 12px;
+      align-content: start;
+    }
+
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .mini-card {
+      padding: 14px 15px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.14));
+      border: 1px solid var(--glass-stroke);
+      box-shadow: var(--glow);
+    }
+
+    .mini-card .k {
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .mini-card strong {
+      display: block;
+      margin-top: 7px;
+      font-size: 1.3rem;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 320px minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .sidebar,
+    .content {
+      padding: 22px;
+    }
+
+    .sidebar h2,
+    .content h2 {
+      margin: 0 0 12px;
+      font-size: 1rem;
+    }
+
+    .helper {
+      margin: 0;
+      font-size: 13px;
+    }
+
+    .chapter-nav {
+      display: grid;
+      gap: 10px;
+      margin: 16px 0 18px;
+    }
+
+    .nav-btn {
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.14));
+      color: var(--ink);
+      border-radius: 18px;
+      padding: 14px;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 120ms ease, border-color 120ms ease, background 120ms ease;
+    }
+
+    .nav-btn:hover {
+      transform: translateY(-1px);
+      border-color: rgba(255, 255, 255, 0.82);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.18));
+    }
+
+    .nav-btn.active {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.5), rgba(214, 238, 255, 0.26));
+      border-color: rgba(255, 255, 255, 0.88);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.84);
+    }
+
+    .nav-btn strong {
+      display: block;
+      font-size: 15px;
+      margin-bottom: 5px;
+    }
+
+    .nav-btn span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .actions {
+      display: grid;
+      gap: 10px;
+    }
+
+    .btn {
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      border-radius: 18px;
+      padding: 13px 16px;
+      font: inherit;
+      cursor: pointer;
+      transition: transform 120ms ease, filter 120ms ease, background 120ms ease, border-color 120ms ease;
+      box-shadow: var(--glow);
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.03);
+    }
+
+    .btn.primary {
+      background: linear-gradient(135deg, rgba(84, 182, 255, 0.82), rgba(96, 122, 255, 0.76));
+      color: white;
+      font-weight: 700;
+    }
+
+    .btn.secondary {
+      background: linear-gradient(180deg, rgba(255, 193, 137, 0.42), rgba(255, 193, 137, 0.18));
+      color: #96540c;
+      border-color: rgba(255, 255, 255, 0.74);
+    }
+
+    .btn.ghost {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.14));
+      color: var(--ink);
+      border-color: var(--line);
+    }
+
+    .content {
+      display: grid;
+      gap: 18px;
+    }
+
+    .stage-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.36), rgba(255, 255, 255, 0.18));
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .main-card {
+      position: relative;
+      isolation: isolate;
+      --fx: 0px;
+      --fy: 0px;
+      --rx: 0deg;
+      --ry: 0deg;
+      --glow-x: 50%;
+      --glow-y: 50%;
+      padding: 26px;
+      border-radius: 28px;
+      background: var(--glass-fill-strong);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      box-shadow: var(--glow), var(--shadow);
+      transform: translate3d(var(--fx), var(--fy), 0) rotateX(var(--rx)) rotateY(var(--ry));
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 240ms ease, border-color 240ms ease;
+    }
+
+    .main-card::after,
+    .deep-dive::after,
+    .detail-pane::after,
+    .detail-side::after,
+    .sub-card::after,
+    .plan-box::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.06)),
+        radial-gradient(circle at top left, rgba(255, 255, 255, 0.24), transparent 42%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .main-card::before,
+    .deep-dive::before,
+    .detail-pane::before,
+    .detail-side::before,
+    .sub-card::before,
+    .plan-box::before {
+      content: "";
+      position: absolute;
+      inset: -36%;
+      border-radius: inherit;
+      background:
+        radial-gradient(circle at var(--glow-x) var(--glow-y), rgba(255, 255, 255, 0.42), transparent 20%),
+        linear-gradient(115deg, transparent 34%, rgba(255, 255, 255, 0.68) 47%, rgba(255, 255, 255, 0.2) 56%, transparent 72%);
+      opacity: 0;
+      transform: translate3d(-128%, 0, 0) rotate(14deg);
+      transform-origin: center;
+      transition: opacity 220ms ease, transform 850ms cubic-bezier(0.22, 0.78, 0.2, 1);
+      pointer-events: none;
+      z-index: 0;
+      mix-blend-mode: screen;
+    }
+
+    .main-card > *,
+    .deep-dive > *,
+    .detail-pane > *,
+    .detail-side > *,
+    .sub-card > *,
+    .plan-box > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .main-card:hover,
+    .deep-dive:hover,
+    .detail-pane:hover,
+    .detail-side:hover,
+    .sub-card:hover,
+    .plan-box:hover {
+      box-shadow: var(--glow), 0 28px 70px rgba(109, 132, 168, 0.18);
+      border-color: rgba(255, 255, 255, 0.86);
+    }
+
+    .main-card:hover::before,
+    .deep-dive:hover::before,
+    .detail-pane:hover::before,
+    .detail-side:hover::before,
+    .sub-card:hover::before,
+    .plan-box:hover::before,
+    .glass-flash::before {
+      opacity: 0.92;
+      transform: translate3d(122%, 0, 0) rotate(14deg);
+    }
+
+    .topic {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.44), rgba(255, 255, 255, 0.2));
+      border: 1px solid rgba(255, 255, 255, 0.74);
+      color: var(--accent);
+      font-size: 13px;
+      margin-bottom: 16px;
+    }
+
+    .title {
+      margin: 0 0 14px;
+      font-family: "Iowan Old Style", Georgia, serif;
+      font-size: clamp(1.7rem, 2.8vw, 3rem);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+    }
+
+    .summary {
+      margin: 0;
+      max-width: 74ch;
+      color: var(--muted-strong);
+      font-size: 15px;
+      line-height: 1.8;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 18px;
+    }
+
+    .deep-dive {
+      position: relative;
+      isolation: isolate;
+      --fx: 0px;
+      --fy: 0px;
+      --rx: 0deg;
+      --ry: 0deg;
+      --glow-x: 50%;
+      --glow-y: 50%;
+      padding: 20px 22px;
+      border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.2));
+      backdrop-filter: blur(30px) saturate(165%);
+      -webkit-backdrop-filter: blur(30px) saturate(165%);
+      box-shadow: var(--glow), var(--shadow);
+      transform: translate3d(var(--fx), var(--fy), 0) rotateX(var(--rx)) rotateY(var(--ry));
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 240ms ease, border-color 240ms ease;
+    }
+
+    .deep-dive-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .detail-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .detail-tab {
+      border: 1px solid rgba(255, 255, 255, 0.68);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.16));
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 10px 13px;
+      cursor: pointer;
+      transition: transform 120ms ease, background 120ms ease, border-color 120ms ease;
+    }
+
+    .detail-tab:hover {
+      transform: translateY(-1px);
+    }
+
+    .detail-tab.active {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.56), rgba(211, 238, 255, 0.3));
+      border-color: rgba(255, 255, 255, 0.86);
+      color: #2474bf;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.95fr;
+      gap: 16px;
+    }
+
+    .detail-pane,
+    .detail-side {
+      position: relative;
+      isolation: isolate;
+      --fx: 0px;
+      --fy: 0px;
+      --rx: 0deg;
+      --ry: 0deg;
+      --glow-x: 50%;
+      --glow-y: 50%;
+      padding: 18px;
+      border-radius: 20px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.44), rgba(255, 255, 255, 0.2));
+      border: 1px solid rgba(255, 255, 255, 0.68);
+      box-shadow: var(--glow);
+      transform: translate3d(var(--fx), var(--fy), 0) rotateX(var(--rx)) rotateY(var(--ry));
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 240ms ease, border-color 240ms ease;
+    }
+
+    .detail-pane h3,
+    .detail-side h3 {
+      margin: 0 0 10px;
+      font-size: 0.98rem;
+      color: var(--accent-3);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .detail-title {
+      margin: 0 0 10px;
+      font-family: "Iowan Old Style", Georgia, serif;
+      font-size: clamp(1.15rem, 2vw, 1.5rem);
+      line-height: 1.3;
+      color: #0c1726;
+    }
+
+    .detail-note {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(226, 238, 255, 0.58), rgba(255, 255, 255, 0.22));
+      border: 1px solid rgba(255, 255, 255, 0.76);
+      color: #385479;
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .main-card .body-copy,
+    .deep-dive .body-copy,
+    .sub-card .body-copy,
+    .detail-pane .body-copy,
+    .detail-side .body-copy {
+      color: #495b6f;
+    }
+
+    .main-card .helper,
+    .deep-dive .helper,
+    .content .helper {
+      color: #57697b;
+    }
+
+    .sub-card {
+      position: relative;
+      isolation: isolate;
+      --fx: 0px;
+      --fy: 0px;
+      --rx: 0deg;
+      --ry: 0deg;
+      --glow-x: 50%;
+      --glow-y: 50%;
+      padding: 20px 22px;
+      border-radius: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.68);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.2));
+      box-shadow: var(--glow);
+      min-height: 220px;
+      transform: translate3d(var(--fx), var(--fy), 0) rotateX(var(--rx)) rotateY(var(--ry));
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 240ms ease, border-color 240ms ease;
+    }
+
+    .sub-card h3 {
+      margin: 0 0 12px;
+      font-size: 0.98rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .list {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .item {
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.12));
+      border: 1px solid rgba(255, 255, 255, 0.64);
+      line-height: 1.65;
+      font-size: 15px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .chip {
+      padding: 9px 12px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.16));
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      color: #4674c9;
+      font-size: 13px;
+    }
+
+    .model {
+      display: grid;
+      gap: 16px;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .step {
+      padding: 14px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0.14));
+      border: 1px solid rgba(255, 255, 255, 0.66);
+      cursor: pointer;
+      transition: transform 120ms ease, border-color 120ms ease, background 120ms ease;
+    }
+
+    .step:hover {
+      transform: translateY(-1px);
+    }
+
+    .step.active {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.56), rgba(225, 247, 255, 0.28));
+      border-color: rgba(255, 255, 255, 0.84);
+    }
+
+    .step strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    .step span {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .builder {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .picker h3,
+    .output h3 {
+      margin: 0 0 14px;
+      font-size: 0.98rem;
+      color: var(--accent-2);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .group {
+      margin-bottom: 16px;
+    }
+
+    .group-title {
+      margin-bottom: 10px;
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    .toggle-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .toggle {
+      border: 1px solid rgba(255, 255, 255, 0.68);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0.14));
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 10px 13px;
+      cursor: pointer;
+      transition: background 120ms ease, border-color 120ms ease, transform 120ms ease;
+    }
+
+    .toggle:hover {
+      transform: translateY(-1px);
+    }
+
+    .toggle.active {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.56), rgba(218, 238, 255, 0.28));
+      border-color: rgba(255, 255, 255, 0.86);
+    }
+
+    .plan-box {
+      position: relative;
+      isolation: isolate;
+      --fx: 0px;
+      --fy: 0px;
+      --rx: 0deg;
+      --ry: 0deg;
+      --glow-x: 50%;
+      --glow-y: 50%;
+      padding: 16px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.18));
+      border: 1px solid rgba(255, 255, 255, 0.68);
+      box-shadow: var(--glow);
+      margin-bottom: 12px;
+      transform: translate3d(var(--fx), var(--fy), 0) rotateX(var(--rx)) rotateY(var(--ry));
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 240ms ease, border-color 240ms ease;
+    }
+
+    .plan-box strong {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--good);
+      font-size: 14px;
+    }
+
+    .plan-box p,
+    .step-copy {
+      margin: 0;
+      font-size: 14px;
+    }
+
+    .footer-note {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 4px;
+    }
+
+    @media (max-width: 1180px) {
+      .hero,
+      .layout,
+      .grid-2,
+      .builder,
+      .detail-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .steps {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 760px) {
+      .shell {
+        padding: 14px 12px 22px;
+      }
+
+      .hero-main,
+      .hero-side,
+      .sidebar,
+      .content,
+      .main-card,
+      .sub-card {
+        padding: 18px;
+      }
+
+      .mini-grid,
+      .steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="particles"></canvas>
+
+  <div class="shell">
+    <section class="hero">
+      <div class="panel hero-main">
+        <div class="eyebrow">Knowledge Sharing Flow</div>
+        <h1>初级爱好者如何制定<br />自己的训练计划</h1>
+      </div>
+
+      <div class="panel hero-side">
+        <div class="mini-grid">
+          <div class="mini-card">
+            <div class="k">适合场景</div>
+            <strong>投屏分享</strong>
+          </div>
+          <div class="mini-card">
+            <div class="k">页面结构</div>
+            <strong>10 段主线</strong>
+          </div>
+          <div class="mini-card">
+            <div class="k">收束方式</div>
+            <strong>1 个模型</strong>
+          </div>
+          <div class="mini-card">
+            <div class="k">最终输出</div>
+            <strong>起步计划</strong>
+          </div>
+        </div>
+        <p class="helper">
+          你可以按这个顺序理解：先重新定义“健康”，再理解身体怎么适应训练，最后用一个简单框架把目标、时间、动作、剂量和恢复串起来。
+        </p>
+      </div>
+    </section>
+
+    <section class="layout">
+      <aside class="panel sidebar">
+        <h2>分享结构</h2>
+        <p class="helper">左侧切换章节，右侧显示对应知识点。最后一页是可互动的“个人计划生成器”。</p>
+        <div class="chapter-nav" id="chapterNav"></div>
+        <div class="actions">
+          <button class="btn primary" id="prevBtn">上一段</button>
+          <button class="btn secondary" id="nextBtn">下一段</button>
+          <button class="btn ghost" id="jumpModelBtn">跳到思维模型</button>
+        </div>
+      </aside>
+
+      <main class="panel content">
+        <div class="stage-head">
+          <div class="pill" id="progressPill">第 1 段 / 10</div>
+          <div class="pill" id="sectionHint">从“健康”重新定义训练</div>
+        </div>
+
+        <section class="main-card">
+          <div class="topic" id="topicTag"></div>
+          <h2 class="title" id="sectionTitle"></h2>
+          <p class="summary" id="sectionSummary"></p>
+          <div class="chips" id="sectionChips"></div>
+        </section>
+
+        <section class="deep-dive">
+          <div class="deep-dive-head">
+            <div>
+              <h2>深入展开</h2>
+              <p class="helper">点击下方主题，展开这一段最值得你真正理解的细节。</p>
+            </div>
+            <div class="pill" id="detailPill">交互知识卡</div>
+          </div>
+          <div class="detail-tabs" id="detailTabs"></div>
+          <div class="detail-grid">
+            <div class="detail-pane">
+              <h3>展开内容</h3>
+              <div class="detail-title" id="detailTitle"></div>
+              <p class="body-copy" id="detailLead"></p>
+              <div class="list" id="detailBullets"></div>
+              <div class="detail-note" id="detailNote"></div>
+            </div>
+            <div class="detail-side">
+              <h3>这一部分的重点</h3>
+              <p class="body-copy" id="detailTakeaway"></p>
+              <div class="list" id="detailActions"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="grid-2">
+          <div class="sub-card">
+            <h3>你应该记住</h3>
+            <p class="body-copy" id="teachingCopy"></p>
+            <div class="list" id="teachingList"></div>
+          </div>
+          <div class="sub-card">
+            <h3>你现在可以怎么做</h3>
+            <p class="body-copy" id="actionCopy"></p>
+            <div class="list" id="actionList"></div>
+          </div>
+        </section>
+
+        <section class="main-card model">
+          <div class="topic">最终思维模型</div>
+          <h2 class="title">从“我想开始运动”到“我有一版自己的计划”</h2>
+          <p class="summary">
+            把前面的知识点收成 6 个步骤。这个模型不是专业运动员计划模板，而是给普通人做第一版健康型训练计划的实用框架。
+          </p>
+
+          <div class="steps" id="steps"></div>
+          <div class="plan-box">
+            <strong id="stepTitle"></strong>
+            <p class="step-copy" id="stepCopy"></p>
+          </div>
+
+          <div class="builder">
+            <div class="sub-card picker">
+              <h3>现在就套用</h3>
+              <div class="group">
+                <div class="group-title">你的主要目标</div>
+                <div class="toggle-row" id="goalToggles"></div>
+              </div>
+              <div class="group">
+                <div class="group-title">你每周现实能投入的次数</div>
+                <div class="toggle-row" id="freqToggles"></div>
+              </div>
+              <div class="group">
+                <div class="group-title">你的当前水平</div>
+                <div class="toggle-row" id="levelToggles"></div>
+              </div>
+              <div class="group">
+                <div class="group-title">你的限制条件</div>
+                <div class="toggle-row" id="limitToggles"></div>
+              </div>
+            </div>
+
+            <div class="sub-card output">
+              <h3>你的起步版计划建议</h3>
+              <div class="plan-box">
+                <strong>训练结构</strong>
+                <p id="planStructure"></p>
+              </div>
+              <div class="plan-box">
+                <strong>每周安排</strong>
+                <p id="planWeekly"></p>
+              </div>
+              <div class="plan-box">
+                <strong>执行重点</strong>
+                <p id="planFocus"></p>
+              </div>
+              <div class="plan-box">
+                <strong>什么时候该调整</strong>
+                <p id="planAdjust"></p>
+              </div>
+              <div class="footer-note">
+                这是分享场景下的起步框架，不替代个体化医疗或康复建议。
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </section>
+  </div>
+
+  <script>
+    const sections = [
+      {
+        topic: "1. 先破题",
+        hint: "从“健康”重新定义训练",
+        title: "健身不是只为了瘦，而是为了让身体更有能力",
+        summary: "对初级爱好者最重要的第一步，不是先背动作名称，而是把“我为什么运动”想清楚。抗阻训练的收益不只力量、骨骼健康、体成分和日常功能，还包括神经募集效率、动作控制、结缔组织耐受，以及多项心代谢风险指标；有氧训练则继续补上持续工作和恢复能力。健康型训练计划，目标不该只盯着体重。",
+        chips: ["抗阻训练", "骨骼健康", "体成分", "功能表现", "有氧能力"],
+        details: [
+          {
+            tab: "神经系统",
+            title: "抗阻训练最早出现的变化，常常先发生在神经系统",
+            lead: "初级爱好者刚开始训练时，进步往往不是先看见肌肉围度，而是先感受到动作更稳、发力更准、同样重量更容易控制。这里面很大一部分来自神经适应。",
+            bullets: [
+              "更有效的运动单位募集，会让你更容易把该用到的肌纤维调动出来。",
+              "放电频率和协同控制改善后，力量输出会更顺、更快、更集中。",
+              "这也是为什么新手早期力量增长，常常先快于外形变化。 "
+            ],
+            takeaway: "如果你刚开始练，先把“更会发力”看成训练成果，而不是只盯体型。",
+            actions: [
+              "前几周优先保证动作重复质量，而不是急着堆很多动作和重量。",
+              "同一个基础动作稳定练一段时间，比每天换花样更容易积累神经适应。 "
+            ],
+            note: "NSCA 的神经适应资料强调，早期力量提高主要与更好的神经功能有关，而不全是肌肉肥大。"
+          },
+          {
+            tab: "骨与结缔组织",
+            title: "抗阻训练不只是练肌肉，也是在给骨骼和结缔组织提供适应刺激",
+            lead: "骨组织、肌腱和韧带并不是被动背景板。它们会对长期机械负荷产生适应，这也是力量训练对长期健康很重要的原因。",
+            bullets: [
+              "规律负重训练有助于维持或改善骨骼健康，降低年龄相关的功能风险。",
+              "肌腱和其他结缔组织也会随着训练逐步提高耐受能力。",
+              "这类变化通常比肌肉感觉来得慢，所以更需要长期稳定刺激。 "
+            ],
+            takeaway: "不要把训练收益只理解成“看起来壮没壮”，结构支持能力同样重要。",
+            actions: [
+              "在计划里保留规律的抗阻训练，而不是只做轻松活动。",
+              "起步阶段用可控负荷重复基础动作，比忽大忽小的训练刺激更有价值。 "
+            ],
+            note: "NSCA 和 AHA 都把骨、肌肉和结缔组织受益列为抗阻训练的重要健康价值。"
+          },
+          {
+            tab: "代谢与体成分",
+            title: "抗阻训练会影响体成分，也会影响你处理能量和血糖的方式",
+            lead: "很多人把抗阻训练只当成“长肌肉”。更完整的理解是，它还能帮助维持瘦体重，并改善多项心代谢相关风险因素。",
+            bullets: [
+              "肌肉量和力量提升，通常有助于维持更好的体成分。",
+              "抗阻训练对血糖控制、脂质情况和整体代谢健康都能产生正向作用。",
+              "这也是为什么健康型计划里，抗阻训练不该被当成可有可无。 "
+            ],
+            takeaway: "如果你的目标包含减脂或代谢健康，不要把计划做成纯有氧。",
+            actions: [
+              "把抗阻训练当成长期底层模块，而不是减脂失败后的补救方案。",
+              "关注腰围、力量、日常精力和训练稳定性，不要只看体重。 "
+            ],
+            note: "AHA 2023 更新提到，抗阻训练对血压、血糖、血脂和体成分等 CVD 风险因素都有积极影响。"
+          },
+          {
+            tab: "功能与风险",
+            title: "抗阻训练让你在生活里更有用，而不只是健身房里更能练",
+            lead: "对初级爱好者来说，训练价值很大一部分体现在日常功能上。提、搬、抱、久站、上下楼、维持姿态和稳定性，都会受力量和控制能力影响。",
+            bullets: [
+              "力量和控制能力提高后，很多日常任务会更轻松。",
+              "更好的肌肉和结缔组织支持，也有助于降低部分损伤风险。",
+              "随着年龄增加，保留这些能力会直接影响生活质量。 "
+            ],
+            takeaway: "好计划的目的不只是让你在训练时表现更好，而是让生活更轻松。",
+            actions: [
+              "在目标设定里加入一个日常功能指标，比如提重物不累、爬楼不喘或久坐后更容易站起。",
+              "评估训练是否有效时，别只看镜子，也看生活体验。 "
+            ],
+            note: "AHA 面向大众的阻力训练材料把更好的生活质量和日常活动能力列为核心收益。"
+          },
+          {
+            tab: "心血管相关",
+            title: "谈抗阻训练的心脏收益时，更稳妥的说法是“改善心血管风险因素”，而不是简单说“把心肌练大”",
+            lead: "从运动生理学模型看，抗阻训练的心脏结构适应常被描述为更偏压力负荷下的 remodeling 倾向，学术讨论里会提到与向心性肥厚相关的模式。但对健康分享来说，更重要、也更稳妥的表达，是它能改善血压、体成分、血糖、血脂和功能能力。",
+            bullets: [
+              "对普通健康人群，分享重点应放在心血管风险管理和功能收益，而不是把“心肌肥大”当成口号。",
+              "抗阻训练和有氧训练结合时，对很多心代谢指标往往更全面。",
+              "如果本身有心血管疾病或相关风险，开始训练前应结合专业建议。 "
+            ],
+            takeaway: "面向初级爱好者，更适合说“抗阻训练能支持心血管健康”，而不是简单讲“心肌变大”。",
+            actions: [
+              "把抗阻训练看成完整健康计划的一部分，而不是和有氧对立起来。",
+              "如果你有明确的心血管病史或高风险情况，先按医生和专业人士建议起步。 "
+            ],
+            note: "AHA 2023 更新强调抗阻训练对血压、血糖、血脂、体成分、内皮功能和心理健康等多项风险因素有益；关于左心室结构变化，文献本身更偏“存在特定适应模式，但不宜简化成一句大众口号”。"
+          }
+        ],
+        teachingCopy: "如果你想通过运动变得更健康，先别把目标只写成“瘦一点”。健康更像是一组能力，而不是一个体重数字。",
+        teaching: [
+          "力量变好后，提、搬、抱、上下楼这些日常任务会明显更轻松。",
+          "骨骼和结缔组织也会适应训练，所以训练收益不只是外形变化。",
+          "如果你的目标是健康，计划就不能只盯着减脂或体重。"
+        ],
+        speakerCopy: "先把你的健康目标拆开看：力量、心肺、体成分、活动能力、恢复能力，至少要占到其中几项。",
+        speaker: [
+          "不要只问“怎么瘦”，先问“我想让身体哪方面变得更好”。",
+          "把训练理解成提升身体能力，而不只是追短期数字。"
+        ]
+      },
+      {
+        topic: "2. 身体怎么工作",
+        hint: "动作不是单系统事件",
+        title: "每一个训练动作，背后都是身体多个系统在协同",
+        summary: "动作输出不只是“某块肌肉发力”。神经系统负责驱动和招募，肌肉系统负责收缩，骨与关节提供结构和杠杆，心血管与呼吸系统支持供能与恢复。理解这一点后，初级爱好者才更容易接受为什么计划设计不能只抄动作表。",
+        chips: ["神经肌肉", "骨与关节", "供能支持", "恢复", "系统协同"],
+        teachingCopy: "训练不是某一块肌肉单独努力，而是多个系统一起完成工作。所以恢复、睡眠和动作控制都很重要。",
+        teaching: [
+          "发力效率来自神经驱动和肌肉协同，不只是靠咬牙坚持。",
+          "关节结构、杠杆和稳定性会影响动作难度和动作选择。",
+          "供氧、运送营养和清除代谢产物，也会影响你能不能持续训练。"
+        ],
+        speakerCopy: "当你觉得“今天状态差”，不一定只是肌肉问题，也可能是睡眠、恢复、节奏和整体疲劳在影响你。",
+        speaker: [
+          "别把训练理解成只练某块肌肉，而是理解成整个身体系统在适应。",
+          "这也是为什么计划里必须留恢复，而不是只堆训练内容。"
+        ]
+      },
+      {
+        topic: "3. 为什么新手会进步",
+        hint: "先学会，再变强",
+        title: "新手前几周进步快，很多时候是因为身体更会发力了",
+        summary: "刚开始训练时，进步经常先来自神经适应和动作技术，而不是肉眼可见的肌肉增长。更好的募集、更好的协调和更熟练的动作，会让人很快觉得“这个动作顺了、稳了、强了”。",
+        chips: ["神经适应", "动作学习", "协调", "技术熟练", "早期进步"],
+        teachingCopy: "刚开始训练时，你的进步往往先表现为更稳、更顺、更会发力，而不是马上看见外形大变化。",
+        teaching: [
+          "早期力量增长常先来自神经适应和动作学习。",
+          "动作质量越好，后面越容易长期加量而不乱。",
+          "所以新手计划应该优先练基础动作和重复练习。"
+        ],
+        speakerCopy: "如果你刚开始练，不用急着追求“练到废”，先追求“动作更稳、发力更准、训练更规律”。",
+        speaker: [
+          "不要因为前几周看不到明显围度变化，就觉得自己没进步。",
+          "先学会，再加量，这是更稳的路径。"
+        ]
+      },
+      {
+        topic: "4. 基础生物力学",
+        hint: "不是重量决定一切",
+        title: "动作为什么会变难：重量之外，还有力臂、稳定性和动作幅度",
+        summary: "同样一个动作，感觉突然更难，不一定只是因为重量增加。阻力离关节更远会增加力矩，单腿或过顶会提高稳定性要求，更大的活动范围也会提高动作成本。计划进阶不能只靠加重量，还有很多“旋钮”可以调。",
+        chips: ["力臂", "力矩", "稳定性", "活动范围", "动作进阶"],
+        teachingCopy: "动作难度不是只有加重量这一种调法。你也可以通过改变力臂、稳定性要求和动作幅度来调整难度。",
+        teaching: [
+          "让负荷更贴近身体，动作通常会更好控制。",
+          "先双侧、后单侧，先稳定、后复杂，是很常见的进阶路径。",
+          "动作做不稳时，先降复杂度，不要硬顶。"
+        ],
+        speakerCopy: "如果你现在的动作还不稳，不需要急着加重量，先把动作版本调到你能控制住的级别。",
+        speaker: [
+          "进步方式不只有多放杠铃片，也可以是动作更稳、范围更完整、控制更好。",
+          "选动作时，先问“我做得稳吗”，再问“我做得重吗”。"
+        ]
+      },
+      {
+        topic: "5. 供能系统",
+        hint: "为什么不同训练累法不一样",
+        title: "短而猛、持续高强度、长时间耐力，背后依赖的供能比例不同",
+        summary: "爆发动作和重负荷低次数训练常高度依赖 ATP-PCr；30-60 秒左右的高强度输出更容易出现明显无氧糖酵解贡献；长时间持续活动则更依赖有氧系统。理解这些差异，就能解释为什么不同训练组间休息、疲劳感和恢复需求不一样。",
+        chips: ["ATP-PCr", "无氧糖酵解", "有氧系统", "疲劳类型", "休息安排"],
+        teachingCopy: "不同训练的“累法”不一样，是因为背后依赖的供能比例不同。理解这点后，你就不会要求所有训练都练成同一个样子。",
+        teaching: [
+          "重力量和爆发训练通常需要更完整的组间恢复。",
+          "很多人熟悉的灼烧感，常见于高强度持续输出阶段。",
+          "有氧训练的价值不只是消耗热量，它还能提高持续工作和恢复能力。"
+        ],
+        speakerCopy: "以后你遇到不同训练感受时，不要马上怀疑训练有没有用，先想想这是不是不同系统在工作。",
+        speaker: [
+          "喘、酸、烧、无力，都是累，但不是同一种累。",
+          "不同目标，对训练形式和休息安排的要求也不同。"
+        ]
+      },
+      {
+        topic: "6. 训练适应",
+        hint: "长期会发生什么变化",
+        title: "抗阻训练和有氧训练会带来不同但互补的适应",
+        summary: "长期抗阻训练会让力量、神经驱动、肌肉横截面积和功率潜力提升；长期有氧训练会提高有氧代谢能力、效率和持续工作能力。健康型计划不应该让这两者互相替代，而是应该把它们组合起来。",
+        chips: ["力量提升", "肌肉适应", "有氧适应", "互补性", "健康计划"],
+        details: [
+          {
+            tab: "力量适应",
+            title: "力量提升不只等于肌肉更大，也包括神经驱动更好",
+            lead: "长期抗阻训练的结果通常不是单一变化，而是神经、肌肉和动作控制同时在进步。",
+            bullets: [
+              "力量提高常来自神经适应和肌肉形态适应共同作用。",
+              "动作越熟、发力越准，训练刺激就越容易真正落到目标肌群和动作模式上。",
+              "这也是为什么力量增长和围度增长并不总是同步。 "
+            ],
+            takeaway: "不要把进步只理解成“长肉”，力量和控制本身就是结果。",
+            actions: [
+              "定期回看基础动作是否更稳、更顺、更容易完成。 ",
+              "同时记录重量、次数和动作质量，而不是只拍照对比。 "
+            ],
+            note: "NSCA 关于 neural adaptation 的资料强调，力量增长和神经功能改善密切相关。"
+          },
+          {
+            tab: "有氧适应",
+            title: "有氧训练的价值，是让你更能持续工作、更能恢复",
+            lead: "很多人把有氧只等同于减脂，但对初级爱好者来说，它同样在提升训练之外的健康底层能力。",
+            bullets: [
+              "同样强度下感觉更轻松，通常说明效率在提高。",
+              "更好的有氧能力也常有助于恢复和日常精力管理。",
+              "这能和抗阻训练形成互补，而不是互相替代。 "
+            ],
+            takeaway: "如果你希望自己更有精神、更耐久，只练力量通常不够完整。",
+            actions: [
+              "在周计划里保留基础有氧，而不是只在想减脂时才临时加进来。 ",
+              "用能长期坚持的时长和强度起步，比偶尔一次练很猛更有效。 "
+            ],
+            note: "心肺适应和恢复能力提升，是健康型计划里有氧模块的核心价值。"
+          },
+          {
+            tab: "组合思维",
+            title: "完整计划的思路，不是二选一，而是按目标配比",
+            lead: "对多数普通人来说，力量训练、有氧活动、日常步行和恢复安排都应该在计划里有位置，只是比重不同。",
+            bullets: [
+              "健康目标越综合，越需要组合训练思维。",
+              "如果时间有限，优先保留最底层的两件事：规律抗阻和基础有氧。",
+              "计划的好坏，取决于是否和目标、基础和现实时间匹配。 "
+            ],
+            takeaway: "先问目标是什么，再决定抗阻和有氧怎么分配。",
+            actions: [
+              "用每周训练次数去分配模块，而不是先把动作写满再看塞不塞得下。 ",
+              "能长期执行的 70 分计划，通常比执行一周的 100 分计划更有价值。 "
+            ],
+            note: "对初级爱好者，组合训练往往比只押注单一类型更接近健康目标。"
+          }
+        ],
+        teachingCopy: "对大多数普通人来说，力量训练和有氧训练不是二选一，而是应该组合起来。",
+        teaching: [
+          "抗阻训练更像给身体补能力和结构支持。",
+          "有氧训练更像提高续航、恢复和基础健康能力。",
+          "目标不同，比例不同，但两者都应该被考虑。"
+        ],
+        speakerCopy: "如果你只做一种训练，通常只能拿到部分收益；更完整的健康计划，应该尽量兼顾两边。",
+        speaker: [
+          "抗阻训练让你更有力，有氧训练让你更耐久。",
+          "不要把它们当成互相排斥的选择。"
+        ]
+      },
+      {
+        topic: "7. 目标设定",
+        hint: "模糊目标等于没有目标",
+        title: "计划设计的第一步，不是选动作，而是把目标说清楚",
+        summary: "目标如果只停留在“我想健康一点”“我想练好一点”，计划很难落地。更有效的目标应该尽量具体、可衡量、和自身现实水平匹配，并有一个时间边界。目标清楚了，训练频率、内容和优先级才有依据。",
+        chips: ["具体", "可衡量", "现实匹配", "时间边界", "优先级"],
+        teachingCopy: "计划设计的第一步不是搜动作，而是先把目标写清楚。目标越模糊，计划越容易发散。",
+        teaching: [
+          "目标不同，训练结构就会不同。",
+          "目标越模糊，越容易什么都做一点，但没有重点。",
+          "把目标改写清楚，计划就已经成功了一半。"
+        ],
+        speakerCopy: "试着把“我要健康一点”改成一句更具体的话，比如训练多久、每周几次、希望改善什么。",
+        speaker: [
+          "目标最好尽量具体、可衡量、符合你当前水平，并带一点时间边界。",
+          "一旦目标清楚，后面频率、内容和优先级就更容易决定。"
+        ]
+      },
+      {
+        topic: "8. 计划原则",
+        hint: "好计划不是拼狠",
+        title: "一个基础训练计划，至少要遵循这四个原则",
+        summary: "第一是特异性，你练什么，身体就适应什么；第二是渐进超负荷，要让刺激逐步提高；第三是个体差异，同样的计划不一定适合同样的人；第四是恢复安排，没有恢复就没有适应。每次都练到极限，不是计划原则，而是常见失误。",
+        chips: ["特异性", "渐进超负荷", "个体差异", "恢复", "长期持续"],
+        teachingCopy: "计划不是拼狠，而是遵循几条基础规律。只要抓住这几条，你的第一版计划就不会偏得太离谱。",
+        teaching: [
+          "特异性决定训练内容必须为目标服务。",
+          "渐进不只等于加重量，也可以加次数、组数或动作复杂度。",
+          "恢复要被写进计划，而不是练完再说。"
+        ],
+        speakerCopy: "如果一个计划看起来很燃，但和你的目标、基础和恢复能力不匹配，那它大概率不是好计划。",
+        speaker: [
+          "没有恢复，就没有适应。",
+          "没有个体化，就没有真正适合你的计划。"
+        ]
+      },
+      {
+        topic: "9. 第一版计划怎么起步",
+        hint: "先做能持续的版本",
+        title: "对初级爱好者来说，第一版周计划最重要的是可执行、可恢复、可坚持",
+        summary: "基础计划不需要一开始就很满。对大多数普通人，频率和强度从可恢复的水平起步，比一上来堆很多内容更有效。动作质量、安全性和长期持续性，应该优先于“今天练得够不够狠”。",
+        chips: ["可执行", "可恢复", "可坚持", "动作质量", "安全性"],
+        teachingCopy: "第一版计划最重要的不是把自己安排满，而是能做、能恢复、能坚持。",
+        teaching: [
+          "起步频率通常根据现实时间来定，不是根据理想状态来定。",
+          "基础动作少而精，往往比动作堆满更容易长期推进。",
+          "先稳定做，再逐步加，更符合适应规律。"
+        ],
+        speakerCopy: "如果一版计划让你一看就觉得压力很大，它大概率太激进了。起步版本应该是你愿意反复执行的版本。",
+        speaker: [
+          "训练计划服务生活，而不是把生活全部吞掉。",
+          "能稳定做 8 周的中等计划，通常比做 1 周就放弃的狠计划更有效。"
+        ]
+      },
+      {
+        topic: "10. 监控和调整",
+        hint: "计划不是写完就结束",
+        title: "当疲劳、睡眠、食欲、表现和疼痛开始变差时，计划就该回调了",
+        summary: "好的计划不是一张写死的表，而是一个会根据反馈调整的系统。长时间疲劳不恢复、睡眠食欲变差、训练表现持续下降、关节疼痛加重，这些都说明当前安排可能超出恢复能力。真正的自律不是死扛，而是懂得调整。",
+        chips: ["疲劳监控", "表现反馈", "睡眠", "疼痛", "回调负荷"],
+        teachingCopy: "计划不是写完就结束。你的身体反馈，会决定这个计划该继续、该加量，还是该先回调。",
+        teaching: [
+          "反馈决定下一步，而不是情绪决定下一步。",
+          "恢复跟不上时，回调不等于退步，反而是为了继续进步。",
+          "能坚持复盘的人，比只会冲的人走得更远。"
+        ],
+        speakerCopy: "如果疲劳、睡眠、食欲、疼痛和表现一起变差，你需要做的不是硬扛，而是先调整计划。",
+        speaker: [
+          "真正的自律不是死扛，而是能根据反馈做理性调整。",
+          "会调整的人，通常更能长期坚持。"
+        ]
+      }
+    ];
+
+    const modelSteps = [
+      {
+        title: "1. 定目标",
+        copy: "先用一句具体的话写下你想解决什么问题。是提升健康、减脂、增强力量、改善体能，还是重新建立运动习惯。目标不清，后面所有安排都会发散。"
+      },
+      {
+        title: "2. 盘现实",
+        copy: "确认你每周真实能练几次、每次多久、现在的训练经验如何、有没有伤病史或动作限制。计划必须适配现实，而不是适配理想状态。"
+      },
+      {
+        title: "3. 搭模块",
+        copy: "对普通健康人群，至少考虑抗阻训练、有氧活动、日常活动量和恢复安排。目标不同，模块比例不同，但不要把计划做成只有一个模块。"
+      },
+      {
+        title: "4. 设剂量",
+        copy: "给每个模块一个起步剂量：频率、动作数量、组数、次数、强度和时间都要保守可恢复。新手第一版的关键不是上限，而是稳定执行。"
+      },
+      {
+        title: "5. 留恢复",
+        copy: "把休息日、轻松日和睡眠安排当成计划的一部分。恢复不是“如果有空再做”，而是决定你能否持续适应的基础配置。"
+      },
+      {
+        title: "6. 看反馈",
+        copy: "每 1-2 周看一次反馈：表现是否进步、疲劳是否可控、动作是否更稳、睡眠食欲是否正常。如果一切稳定，再逐步加量；如果恢复变差，就先回调。"
+      }
+    ];
+
+    const planState = {
+      goal: "健康基础",
+      freq: "每周3次",
+      level: "新手",
+      limit: "无明显限制"
+    };
+
+    const options = {
+      goal: ["健康基础", "减脂优先", "力量优先", "体能优先"],
+      freq: ["每周2次", "每周3次", "每周4次"],
+      level: ["新手", "重新开始", "已有基础"],
+      limit: ["无明显限制", "时间很紧", "膝腰易不适", "恢复一般"]
+    };
+
+    let currentSection = 0;
+    let currentStep = 0;
+    let currentDetail = 0;
+
+    const chapterNav = document.getElementById("chapterNav");
+    const progressPill = document.getElementById("progressPill");
+    const sectionHint = document.getElementById("sectionHint");
+    const topicTag = document.getElementById("topicTag");
+    const sectionTitle = document.getElementById("sectionTitle");
+    const sectionSummary = document.getElementById("sectionSummary");
+    const sectionChips = document.getElementById("sectionChips");
+    const teachingCopy = document.getElementById("teachingCopy");
+    const teachingList = document.getElementById("teachingList");
+    const actionCopy = document.getElementById("actionCopy");
+    const actionList = document.getElementById("actionList");
+    const stepsEl = document.getElementById("steps");
+    const detailTabs = document.getElementById("detailTabs");
+    const detailTitle = document.getElementById("detailTitle");
+    const detailLead = document.getElementById("detailLead");
+    const detailBullets = document.getElementById("detailBullets");
+    const detailNote = document.getElementById("detailNote");
+    const detailTakeaway = document.getElementById("detailTakeaway");
+    const detailActions = document.getElementById("detailActions");
+    const detailPill = document.getElementById("detailPill");
+
+    function triggerGlassFlash(selectors) {
+      const nodes = document.querySelectorAll(selectors);
+      nodes.forEach((node) => {
+        node.classList.remove("glass-flash");
+        void node.offsetWidth;
+        node.classList.add("glass-flash");
+        window.setTimeout(() => node.classList.remove("glass-flash"), 960);
+      });
+    }
+
+    function getSectionDetails(section) {
+      if (section.details && section.details.length > 0) return section.details;
+      return [
+        {
+          tab: "核心理解",
+          title: section.title,
+          lead: section.teachingCopy,
+          bullets: section.teaching,
+          takeaway: section.summary,
+          actions: section.speaker,
+          note: "先抓住这段的核心结论，再把它放回你自己的训练目标里。"
+        },
+        {
+          tab: "怎么应用",
+          title: "把这一段放进你的计划里",
+          lead: section.speakerCopy,
+          bullets: section.speaker,
+          takeaway: "你真正需要的不是更多名词，而是知道这段内容会怎样改变你的训练安排。",
+          actions: [
+            "把这一段至少转成一个可执行动作，而不是只停留在“我听懂了”。",
+            "如果某条原则不能改变你的计划安排，它就还没有真正变成你的知识。 "
+          ],
+          note: "最好的理解方式，是立刻把它变成计划里的一个决定。"
+        },
+        {
+          tab: "别忽略",
+          title: "这一段最容易被忽略的地方",
+          lead: "很多人听懂概念，但没有把它转成计划边界，所以最后还是回到“随便练一点”的状态。",
+          bullets: [
+            `这部分最相关的关键词包括：${section.chips.join("、")}。`,
+            "理解知识点的目的，是帮助你更好地定目标、选动作和安排剂量。",
+            "任何原则如果脱离现实时间和恢复能力，都很难长期成立。 "
+          ],
+          takeaway: "每一段知识最后都应该回答：它会让我改掉什么，或者让我多做什么？",
+          actions: [
+            "把这一段内容对应到你周计划中的一个位置。 ",
+            "如果还不知道怎么放进计划，就先回到目标、频率和恢复这三个问题。 "
+          ],
+          note: "知识的价值，在于让计划更清楚，而不是让页面看起来更专业。"
+        }
+      ];
+    }
+
+    function renderDetails() {
+      const section = sections[currentSection];
+      const details = getSectionDetails(section);
+      if (currentDetail >= details.length) currentDetail = 0;
+      const detail = details[currentDetail];
+
+      detailTabs.innerHTML = "";
+      details.forEach((item, index) => {
+        const btn = document.createElement("button");
+        btn.className = "detail-tab";
+        if (index === currentDetail) btn.classList.add("active");
+        btn.textContent = item.tab;
+        btn.addEventListener("click", () => {
+          currentDetail = index;
+          renderDetails();
+        });
+        detailTabs.appendChild(btn);
+      });
+
+      detailPill.textContent = `${currentDetail + 1} / ${details.length} 深入卡片`;
+      detailTitle.textContent = detail.title;
+      detailLead.textContent = detail.lead;
+      detailNote.textContent = detail.note;
+      detailTakeaway.textContent = detail.takeaway;
+      fillList(detailBullets, detail.bullets);
+      fillList(detailActions, detail.actions);
+      requestAnimationFrame(() => {
+        triggerGlassFlash(".detail-pane, .detail-side");
+      });
+    }
+
+    function renderNav() {
+      chapterNav.innerHTML = "";
+      sections.forEach((section, index) => {
+        const btn = document.createElement("button");
+        btn.className = "nav-btn";
+        if (index === currentSection) btn.classList.add("active");
+        btn.innerHTML = `<strong>${section.topic}</strong><span>${section.hint}</span>`;
+        btn.addEventListener("click", () => {
+          currentSection = index;
+          currentDetail = 0;
+          renderSection();
+        });
+        chapterNav.appendChild(btn);
+      });
+    }
+
+    function fillList(container, items) {
+      container.innerHTML = "";
+      items.forEach((item) => {
+        const div = document.createElement("div");
+        div.className = "item";
+        div.textContent = item;
+        container.appendChild(div);
+      });
+    }
+
+    function renderSection() {
+      const section = sections[currentSection];
+      progressPill.textContent = `第 ${currentSection + 1} 段 / ${sections.length}`;
+      sectionHint.textContent = section.hint;
+      topicTag.textContent = section.topic;
+      sectionTitle.textContent = section.title;
+      sectionSummary.textContent = section.summary;
+      teachingCopy.textContent = section.teachingCopy;
+      actionCopy.textContent = section.speakerCopy;
+      fillList(teachingList, section.teaching);
+      fillList(actionList, section.speaker);
+      sectionChips.innerHTML = "";
+      section.chips.forEach((chip) => {
+        const span = document.createElement("span");
+        span.className = "chip";
+        span.textContent = chip;
+        sectionChips.appendChild(span);
+      });
+      renderDetails();
+      renderNav();
+      requestAnimationFrame(() => {
+        triggerGlassFlash(".main-card, .deep-dive, .sub-card");
+      });
+    }
+
+    function renderSteps() {
+      stepsEl.innerHTML = "";
+      modelSteps.forEach((step, index) => {
+        const div = document.createElement("div");
+        div.className = "step";
+        if (index === currentStep) div.classList.add("active");
+        div.innerHTML = `<strong>${step.title}</strong><span>${step.copy.slice(0, 34)}...</span>`;
+        div.addEventListener("click", () => {
+          currentStep = index;
+          renderCurrentStep();
+        });
+        stepsEl.appendChild(div);
+      });
+    }
+
+    function renderCurrentStep() {
+      document.getElementById("stepTitle").textContent = modelSteps[currentStep].title;
+      document.getElementById("stepCopy").textContent = modelSteps[currentStep].copy;
+      renderSteps();
+    }
+
+    function renderToggleGroup(id, key) {
+      const root = document.getElementById(id);
+      root.innerHTML = "";
+      options[key].forEach((option) => {
+        const btn = document.createElement("button");
+        btn.className = "toggle";
+        if (planState[key] === option) btn.classList.add("active");
+        btn.textContent = option;
+        btn.addEventListener("click", () => {
+          planState[key] = option;
+          renderToggles();
+          renderPlan();
+        });
+        root.appendChild(btn);
+      });
+    }
+
+    function renderToggles() {
+      renderToggleGroup("goalToggles", "goal");
+      renderToggleGroup("freqToggles", "freq");
+      renderToggleGroup("levelToggles", "level");
+      renderToggleGroup("limitToggles", "limit");
+    }
+
+    function renderPlan() {
+      const { goal, freq, level, limit } = planState;
+      let structure = "";
+      let weekly = "";
+      let focus = "";
+      let adjust = "";
+
+      if (goal === "健康基础") {
+        structure = "以全身抗阻训练 + 基础有氧 + 日常步行为主，目标是同时提升力量、体能和可持续性。";
+      } else if (goal === "减脂优先") {
+        structure = "以全身抗阻训练保留肌肉和力量，再配合中低强度有氧与日常活动量提升。不要把计划做成纯有氧。";
+      } else if (goal === "力量优先") {
+        structure = "以抗阻训练为主，有氧作为补充恢复与健康支持。优先保留基础复合动作和较充足的组间恢复。";
+      } else {
+        structure = "以有氧能力和基础力量并行推进，安排规律的耐力训练，并保留基础抗阻训练支撑动作质量。";
+      }
+
+      if (freq === "每周2次") {
+        weekly = "建议 2 次全身抗阻训练，外加 1-2 次 20-30 分钟轻到中等强度有氧，日常尽量提高步数。";
+      } else if (freq === "每周3次") {
+        weekly = "建议 2 次全身抗阻 + 1 次有氧，或 3 次全身训练中穿插短时有氧结束段。对大多数普通人，这是很均衡的起点。";
+      } else {
+        weekly = "建议 2-3 次抗阻训练 + 1-2 次有氧，至少保留 1 天明显轻松日。频率升高时，恢复安排要一起升级。";
+      }
+
+      if (level === "新手") {
+        focus = "优先学会基础动作模式：蹲、髋铰链、推、拉、核心稳定。每次动作不要太多，先把动作做稳。";
+      } else if (level === "重新开始") {
+        focus = "把训练量拉回保守区间，先恢复规律和动作感觉，再逐步回到以前的水平。不要按记忆中的巅峰状态安排。";
+      } else {
+        focus = "保留你已经掌握的基础动作，同时用更明确的主项和辅助项区分训练重点，渐进加量。";
+      }
+
+      if (limit === "时间很紧") {
+        focus += " 时间有限时，每次只保留 4-6 个最关键动作，优先全身复合动作。";
+      } else if (limit === "膝腰易不适") {
+        focus += " 选择更稳、更容易控制的动作版本，减少疼痛诱发姿势，必要时优先回归动作。";
+      } else if (limit === "恢复一般") {
+        focus += " 降低每次训练总量，保留 1-2 个主动作，其余控制在能恢复的范围内。";
+      }
+
+      adjust = "如果连续 1-2 周出现疲劳不退、睡眠或食欲变差、动作越来越乱、局部疼痛加重或表现持续下降，就先回调总量或强度，再看恢复。";
+
+      document.getElementById("planStructure").textContent = structure;
+      document.getElementById("planWeekly").textContent = weekly;
+      document.getElementById("planFocus").textContent = focus;
+      document.getElementById("planAdjust").textContent = adjust;
+    }
+
+    document.getElementById("prevBtn").addEventListener("click", () => {
+      currentSection = currentSection === 0 ? 0 : currentSection - 1;
+      currentDetail = 0;
+      renderSection();
+    });
+
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      currentSection = currentSection === sections.length - 1 ? sections.length - 1 : currentSection + 1;
+      currentDetail = 0;
+      renderSection();
+    });
+
+    document.getElementById("jumpModelBtn").addEventListener("click", () => {
+      document.querySelector(".model").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    function initParticles() {
+      const canvas = document.getElementById("particles");
+      const ctx = canvas.getContext("2d");
+      const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+      let nodes = [];
+      let pulses = [];
+      let raf = null;
+      const pointer = {
+        x: window.innerWidth / 2,
+        y: window.innerHeight / 2,
+        active: false
+      };
+
+      function resize() {
+        canvas.width = window.innerWidth * window.devicePixelRatio;
+        canvas.height = window.innerHeight * window.devicePixelRatio;
+        canvas.style.width = `${window.innerWidth}px`;
+        canvas.style.height = `${window.innerHeight}px`;
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+        const count = Math.min(86, Math.max(40, Math.floor(window.innerWidth / 22)));
+        nodes = Array.from({ length: count }, () => ({
+          x: Math.random() * window.innerWidth,
+          y: Math.random() * window.innerHeight,
+          vx: (Math.random() - 0.5) * 0.36,
+          vy: (Math.random() - 0.5) * 0.36,
+          r: Math.random() * 2 + 0.5
+        }));
+      }
+
+      function emitPulse(x, y, energy = 1) {
+        if (media.matches) return;
+        pulses.push({
+          x,
+          y,
+          radius: 8,
+          alpha: 0.28 * energy,
+          speed: 2.8 + energy,
+          energy
+        });
+        if (pulses.length > 18) pulses = pulses.slice(-18);
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+        for (let i = 0; i < nodes.length; i += 1) {
+          const a = nodes[i];
+          if (pointer.active) {
+            const pdx = pointer.x - a.x;
+            const pdy = pointer.y - a.y;
+            const pdist = Math.sqrt(pdx * pdx + pdy * pdy) || 1;
+            if (pdist < 180) {
+              const force = (1 - pdist / 180) * 0.045;
+              a.vx += (pdx / pdist) * force;
+              a.vy += (pdy / pdist) * force;
+            }
+          }
+
+          for (let k = 0; k < pulses.length; k += 1) {
+            const pulse = pulses[k];
+            const dxp = a.x - pulse.x;
+            const dyp = a.y - pulse.y;
+            const pulseDist = Math.sqrt(dxp * dxp + dyp * dyp) || 1;
+            if (pulseDist < pulse.radius + 90) {
+              const push = (1 - pulseDist / (pulse.radius + 90)) * 0.055 * pulse.energy;
+              a.vx += (dxp / pulseDist) * push;
+              a.vy += (dyp / pulseDist) * push;
+            }
+          }
+
+          a.x += a.vx;
+          a.y += a.vy;
+          a.vx *= 0.992;
+          a.vy *= 0.992;
+          if (a.x < 0 || a.x > window.innerWidth) a.vx *= -1;
+          if (a.y < 0 || a.y > window.innerHeight) a.vy *= -1;
+
+          ctx.beginPath();
+          ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(255, 255, 255, 0.78)";
+          ctx.fill();
+
+          for (let j = i + 1; j < nodes.length; j += 1) {
+            const b = nodes[j];
+            const dx = a.x - b.x;
+            const dy = a.y - b.y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < 118) {
+              ctx.beginPath();
+              ctx.moveTo(a.x, a.y);
+              ctx.lineTo(b.x, b.y);
+              ctx.strokeStyle = `rgba(132, 157, 255, ${0.16 * (1 - dist / 118)})`;
+              ctx.lineWidth = 1;
+              ctx.stroke();
+            }
+          }
+        }
+
+        pulses = pulses.filter((pulse) => pulse.alpha > 0.01);
+        for (let i = 0; i < pulses.length; i += 1) {
+          const pulse = pulses[i];
+          pulse.radius += pulse.speed;
+          pulse.alpha *= 0.965;
+          ctx.beginPath();
+          ctx.arc(pulse.x, pulse.y, pulse.radius, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(132, 157, 255, ${pulse.alpha})`;
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+        }
+
+        raf = requestAnimationFrame(draw);
+      }
+
+      resize();
+      if (!media.matches) draw();
+      window.addEventListener("resize", resize);
+      window.addEventListener("pointermove", (event) => {
+        pointer.x = event.clientX;
+        pointer.y = event.clientY;
+        pointer.active = true;
+      });
+      window.addEventListener("pointerleave", () => {
+        pointer.active = false;
+      });
+      window.addEventListener("pointerdown", (event) => {
+        pointer.x = event.clientX;
+        pointer.y = event.clientY;
+        pointer.active = true;
+        emitPulse(event.clientX, event.clientY, 1.2);
+      });
+      media.addEventListener("change", () => {
+        cancelAnimationFrame(raf);
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        if (!media.matches) draw();
+      });
+
+      return { emitPulse };
+    }
+
+    function initGlassParallax() {
+      const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+      if (media.matches) return;
+
+      const targets = Array.from(document.querySelectorAll(".main-card, .deep-dive, .detail-pane, .detail-side, .sub-card, .plan-box"));
+
+      function resetTarget(target) {
+        target.style.setProperty("--fx", "0px");
+        target.style.setProperty("--fy", "0px");
+        target.style.setProperty("--rx", "0deg");
+        target.style.setProperty("--ry", "0deg");
+        target.style.setProperty("--glow-x", "50%");
+        target.style.setProperty("--glow-y", "50%");
+      }
+
+      targets.forEach((target) => {
+        let raf = null;
+
+        target.addEventListener("pointermove", (event) => {
+          if (raf) cancelAnimationFrame(raf);
+          raf = requestAnimationFrame(() => {
+            const rect = target.getBoundingClientRect();
+            const px = (event.clientX - rect.left) / rect.width;
+            const py = (event.clientY - rect.top) / rect.height;
+            const dx = (px - 0.5) * 10;
+            const dy = (py - 0.5) * 10;
+            target.style.setProperty("--fx", `${dx}px`);
+            target.style.setProperty("--fy", `${dy}px`);
+            target.style.setProperty("--rx", `${(0.5 - py) * 3.4}deg`);
+            target.style.setProperty("--ry", `${(px - 0.5) * 4.2}deg`);
+            target.style.setProperty("--glow-x", `${px * 100}%`);
+            target.style.setProperty("--glow-y", `${py * 100}%`);
+          });
+        });
+
+        target.addEventListener("pointerleave", () => {
+          if (raf) cancelAnimationFrame(raf);
+          resetTarget(target);
+        });
+
+        resetTarget(target);
+      });
+    }
+
+    renderSection();
+    renderCurrentStep();
+    renderToggles();
+    renderPlan();
+    initGlassParallax();
+    const particleApi = initParticles();
+    document.addEventListener("click", (event) => {
+      if (!particleApi || typeof particleApi.emitPulse !== "function") return;
+      particleApi.emitPulse(event.clientX, event.clientY, 0.8);
+    });
+  </script>
+</body>
+</html>
